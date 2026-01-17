@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>View Enrollments</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>View Enrollments</h1>
+    </div>
+  </header>
+  
+  <nav>
+    <div class="container">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="addStudent.html">Add Student</a></li>
+        <li><a href="addCourse.html">Add Course</a></li>
+        <li><a href="enroll.html">Enroll Student</a></li>
+        <li><a href="viewEnrollments.html">View Enrollments</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <table>
+      <thead>
+        <tr>
+          <th>Student Name</th>
+          <th>Course Name</th>
+        </tr>
+      </thead>
+      <tbody id="enrollmentsTable">
+        <!-- Enrollments will be populated here -->
+      </tbody>
+    </table>
+  </main>
+
+  <script>
+    // Fetch and display enrollments
+    fetch('/enrollments')
+      .then(response => response.json())
+      .then(enrollments => {
+        const tbody = document.getElementById('enrollmentsTable');
+        enrollments.forEach(enrollment => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${enrollment.student}</td>
+            <td>${enrollment.course}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      });
+  </script>
+</body>
+</html>

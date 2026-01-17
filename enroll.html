@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enroll Student</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Enroll Student in Course</h1>
+    </div>
+  </header>
+  
+  <nav>
+    <div class="container">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="addStudent.html">Add Student</a></li>
+        <li><a href="addCourse.html">Add Course</a></li>
+        <li><a href="enroll.html">Enroll Student</a></li>
+        <li><a href="viewEnrollments.html">View Enrollments</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <form action="/enroll" method="POST">
+      <div class="form-group">
+        <label for="student_id">Select Student:</label>
+        <select id="student_id" name="student_id" required>
+          <option value="">-- Select a student --</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="course_id">Select Course:</label>
+        <select id="course_id" name="course_id" required>
+          <option value="">-- Select a course --</option>
+        </select>
+      </div>
+      
+      <button type="submit">Enroll Student</button>
+    </form>
+  </main>
+
+  <script>
+    // Fetch students and populate dropdown
+    fetch('/enrollments/students')
+      .then(response => response.json())
+      .then(students => {
+        const select = document.getElementById('student_id');
+        students.forEach(student => {
+          const option = document.createElement('option');
+          option.value = student.id;
+          option.textContent = student.name;
+          select.appendChild(option);
+        });
+      });
+
+    // Fetch courses and populate dropdown
+    fetch('/enrollments/courses')
+      .then(response => response.json())
+      .then(courses => {
+        const select = document.getElementById('course_id');
+        courses.forEach(course => {
+          const option = document.createElement('option');
+          option.value = course.id;
+          option.textContent = course.name;
+          select.appendChild(option);
+        });
+      });
+  </script>
+</body>
+</html>

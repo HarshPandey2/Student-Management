@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Student</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Add New Student</h1>
+    </div>
+  </header>
+  
+  <nav>
+    <div class="container">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="addStudent.html">Add Student</a></li>
+        <li><a href="addCourse.html">Add Course</a></li>
+        <li><a href="enroll.html">Enroll Student</a></li>
+        <li><a href="viewEnrollments.html">View Enrollments</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <form action="/students" method="POST">
+      <div class="form-group">
+        <label for="name">Student Name:</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+      
+      <button type="submit">Add Student</button>
+    </form>
+  </main>
+</body>
+</html>
+  
